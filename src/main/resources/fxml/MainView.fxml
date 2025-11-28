@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="695.0" prefWidth="1019.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="se.lu.ics.controllers.MainViewController">
+   <children>
+      <TabPane fx:id="tabPane" prefHeight="695.0" prefWidth="1018.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab text="Consultants">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eeeeee" height="43.0" layoutX="37.0" layoutY="83.0" opacity="0.21" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="942.0" />
+                        <TableView fx:id="consultantsTableView" editable="true" layoutX="37.0" layoutY="175.0" prefHeight="306.0" prefWidth="943.0" style="-fx-font-size: 11; -fx-font-family: arial;">
+                          <columns>
+                            <TableColumn fx:id="tableColumnEmployeeId" prefWidth="151.0" text="EmployeeID" />
+                              <TableColumn fx:id="tableColumnConsultantFirstName" prefWidth="178.0" text="First name" />
+                              <TableColumn fx:id="tableColumnConsultantLastName" prefWidth="199.0" text="Last name" />
+                              <TableColumn fx:id="tableColumnConsultantTitle" prefWidth="213.0" text="Title" />
+                              <TableColumn fx:id="tableColumnConsultantDivision" prefWidth="201.0" text="Division" />
+                          </columns>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </TableView>
+                        <Label layoutX="39.0" layoutY="31.0" text="Employee database">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="employeeIdTextField" layoutX="124.0" layoutY="92.0" prefHeight="25.0" prefWidth="60.0" promptText="1001" />
+                        <Label layoutX="44.0" layoutY="96.0" text="Employee ID:" />
+                        <Button fx:id="searchEmployeeIdButton" layoutX="195.0" layoutY="92.0" mnemonicParsing="false" onAction="#findEmployeeById" text="Search" />
+                        <ComboBox fx:id="titleComboBox" layoutX="310.0" layoutY="92.0" prefHeight="25.0" prefWidth="120.0" />
+                        <Label layoutX="272.0" layoutY="96.0" text="Title:" />
+                        <Button fx:id="clearEmployeeButton" layoutX="911.0" layoutY="92.0" mnemonicParsing="false" onAction="#clearEmployeeTableViewSearch" prefHeight="25.0" prefWidth="54.0" text="Clear" />
+                        <Button fx:id="filterConsultantByTitleButton" layoutX="440.0" layoutY="92.0" mnemonicParsing="false" onAction="#filterConsultantByTitle" prefHeight="25.0" prefWidth="53.0" text="Filter" />
+                        <Button fx:id="findHardestWorkingConsultantButton" layoutX="505.0" layoutY="92.0" mnemonicParsing="false" onAction="#findHardestWorkingConsultant" prefHeight="25.0" prefWidth="110.0" text="Top Consultant" />
+                        <Label fx:id="showingLabel" layoutX="760.0" layoutY="499.0" text="Showing:">
+                           <font>
+                              <Font name="Arial" size="12.0" />
+                           </font>
+                        </Label>
+                        <Button fx:id="registerConsultantButton" layoutX="37.0" layoutY="494.0" mnemonicParsing="false" onAction="#openConsultantRegistrationWindow" prefHeight="25.0" prefWidth="77.0" text="Register" />
+                        <Button fx:id="updateConsultantButton" layoutX="123.0" layoutY="494.0" mnemonicParsing="false" onAction="#openConsultantUpdateWindow" prefHeight="25.0" prefWidth="77.0" text="Update" textFill="#000000c4" />
+                        <Button fx:id="removeConsultantButton" layoutX="209.0" layoutY="494.0" mnemonicParsing="false" onAction="#removeConsultant" prefHeight="25.0" prefWidth="77.0" text="Remove" />
+                        <Button fx:id="threeProjectsOrLessButton" layoutX="623.0" layoutY="92.0" mnemonicParsing="false" onAction="#getConsultantsWorkingOnLessThanFourProjects" prefHeight="25.0" prefWidth="273.0" text="View Consultants working on 3 Projects or less" />
+                        <Label fx:id="hoursWorkedLabel" layoutX="520.0" layoutY="498.0" text="Hours worked:" />
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eeeeee" height="32.0" layoutX="505.0" layoutY="491.0" opacity="0.21" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="476.0" />
+                        <Label fx:id="operationConsultantLabel" layoutX="817.0" layoutY="626.0" text="Label" textFill="#1eb25e" visible="false" />
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+          <Tab text="Projects">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="666.0" prefWidth="1122.0">
+                     <children>
+                        <Label layoutX="39.0" layoutY="31.0" text="Project database">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <TableView fx:id="projectsTableView" layoutX="37.0" layoutY="150.0" prefHeight="200.0" prefWidth="588.0" style="-fx-font-size: 11; -fx-font-family: arial;">
+                          <columns>
+                            <TableColumn fx:id="tableColumnProjectId" prefWidth="96.00000762939453" text="ProjectId" />
+                            <TableColumn fx:id="tableColumnProjectName" prefWidth="143.19998168945312" text="Project name" />
+                              <TableColumn fx:id="tableColumnProjectBudget" prefWidth="121.5999755859375" text="Project budget" />
+                              <TableColumn fx:id="tableColumnProjectStartDate" prefWidth="105.5999755859375" text="Start date" />
+                              <TableColumn fx:id="tableColumnProjectExpDuration" prefWidth="120.0" text="Expected duration" />
+                          </columns>
+                        </TableView>
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eeeeee" height="43.0" layoutX="37.0" layoutY="83.0" opacity="0.21" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="589.0" />
+                        <TextField fx:id="projectTextField" layoutX="110.0" layoutY="92.0" prefHeight="25.0" prefWidth="60.0" promptText="2002" />
+                        <Label layoutX="46.0" layoutY="96.0" text="Project ID:" />
+                        <Button fx:id="findProjectById" layoutX="180.0" layoutY="92.0" mnemonicParsing="false" onAction="#findProjectById" text="Search" />
+                        <Button fx:id="clearProjectsButton" layoutX="551.0" layoutY="92.0" mnemonicParsing="false" onAction="#clearProjectTableViewSearch" prefHeight="25.0" prefWidth="54.0" text="Clear" />
+                        <Button fx:id="registerProjectButton" layoutX="39.0" layoutY="367.0" mnemonicParsing="false" onAction="#openProjectRegisterWindow" prefHeight="25.0" prefWidth="77.0" text="Register" />
+                        <Button fx:id="updateProjectButton" layoutX="132.0" layoutY="367.0" mnemonicParsing="false" onAction="#openProjectUpdateWindow" prefHeight="25.0" prefWidth="77.0" text="Update" textFill="#000000c4" />
+                        <Button fx:id="removeProjectButton" layoutX="224.0" layoutY="367.0" mnemonicParsing="false" onAction="#removeProject" prefHeight="25.0" prefWidth="77.0" text="Remove" />
+                        <ListView fx:id="consultantsWorkingListView" layoutX="662.0" layoutY="150.0" prefHeight="199.0" prefWidth="326.0" />
+                        <Label layoutX="662.0" layoutY="117.0" text="Consultants on Project " />
+                        <Button fx:id="addConsultantToProjectButton" layoutX="521.0" layoutY="366.0" mnemonicParsing="false" onAction="#openAddConsultantToProjectWindow" prefHeight="28.0" prefWidth="104.0" text="Add consultant" />
+                        <Button fx:id="consultantStatusButton" layoutX="662.0" layoutY="368.0" mnemonicParsing="false" onAction="#openConsultantStatusWindow" prefHeight="25.0" prefWidth="96.0" text="Update Hours" />
+                        <Button fx:id="removeConsultantFromProjectButton" layoutX="788.0" layoutY="367.0" mnemonicParsing="false" onAction="#removeConsultantFromProject" prefHeight="25.0" prefWidth="198.0" text="Remove Consultant from Project" />
+                        <TableView fx:id="milestonesTableView" layoutX="36.0" layoutY="449.0" prefHeight="150.0" prefWidth="586.0">
+                          <columns>
+                            <TableColumn fx:id="tableColumnMilestoneId" prefWidth="90.0" text="MilestoneId" />
+                            <TableColumn fx:id="tableColumnMilestoneName" prefWidth="147.60001373291016" text="Name" />
+                              <TableColumn fx:id="tableColumnMilestoneDate" prefWidth="108.79998779296875" text="Milestone date" />
+                              <TableColumn fx:id="tableColumnMilestoneDescription" prefWidth="237.99996948242188" text="Milestone description" />
+                          </columns>
+                        </TableView>
+                        <Label layoutX="36.0" layoutY="419.0" text="Milestones">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font></Label>
+                        <Button fx:id="removeMilestoneFromProjectButton" layoutX="476.0" layoutY="610.0" mnemonicParsing="false" onAction="#removeMilestoneFromProject" prefHeight="25.0" prefWidth="146.0" text="Remove Milestone" />
+                        <Button fx:id="registerMilestoneToProjectButton" layoutX="405.0" layoutY="366.0" mnemonicParsing="false" onAction="#openMilestoneRegistrationWindow" prefHeight="28.0" prefWidth="104.0" text="Add milestone" />
+                        <Label fx:id="totalMilestonesForProjectLabel" layoutX="39.0" layoutY="614.0" text="Milestones for this Project:" />
+                        <Button fx:id="projectsInvolvingAllConsultantButton" layoutX="289.0" layoutY="92.0" mnemonicParsing="false" onAction="#getProjectsInvolvingAllConsultants" prefHeight="25.0" prefWidth="204.0" text="Projects involving all Consultants" />
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eeeeee" height="33.0" layoutX="34.0" layoutY="606.0" opacity="0.21" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="190.0" />
+                        <Label fx:id="operationProjectLabel" layoutX="797.0" layoutY="630.0" text="Label" textFill="#1eb25e" visible="false" />
+                     </children></AnchorPane>
+            </content>
+          </Tab>
+            <Tab text="Data">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <TableView fx:id="metaDataTableView" layoutX="39.0" layoutY="149.0" prefHeight="405.0" prefWidth="905.0">
+                          <columns>
+                            <TableColumn fx:id="metaDataColumn" prefWidth="904.0" text="Result" />
+                          </columns>
+                        </TableView>
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eeeeee" height="52.0" layoutX="42.0" layoutY="80.0" opacity="0.21" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.5" width="899.0" />
+                        <ComboBox fx:id="metaDataComboBox" layoutX="160.0" layoutY="91.0" prefHeight="31.0" prefWidth="275.0" />
+                        <Button fx:id="viewMetaData" layoutX="448.0" layoutY="92.0" mnemonicParsing="false" onAction="#handleViewButtonAction" prefHeight="31.0" prefWidth="61.0" text="View" />
+                        <Button fx:id="viewAllTablesInExcel" layoutX="691.0" layoutY="90.0" mnemonicParsing="false" onAction="#viewAllTablesInExcel" prefHeight="34.0" prefWidth="213.0" text="View Tables in Excel" />
+                        <Label layoutX="39.0" layoutY="31.0" text="Metadata">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="52.0" layoutY="98.0" text="Metadata options:" />
+                     </children></AnchorPane>
+               </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>
